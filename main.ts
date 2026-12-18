@@ -1,7 +1,9 @@
 // Keep the first record for each id, then order survivors by numeric id.
 const fs = require("fs");
 
-const records = JSON.parse(fs.readFileSync(0, "utf8"));
+const input = fs.readFileSync(0, "utf8");
+// An empty stdin is treated as an empty array, so the program still completes.
+const records = input.trim() === "" ? [] : JSON.parse(input);
 // One pass: Map.has makes the first record for an id win, fields untouched.
 const firstById = new Map();
 for (const record of records) {
